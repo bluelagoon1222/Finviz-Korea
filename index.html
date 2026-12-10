@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>*{box-sizing:border-box}html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>*{box-sizing:border-box}html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}/* 오늘 방문자 배지: 공용 visits.js 기본값(화면 우상단 고정) 대신 헤더 안에 배치 */
+header .today-visits{position:static;flex:0 0 auto;align-self:center;box-shadow:none;pointer-events:none}
+</style>
 <title>KOREA MAP</title>
 <style>
 *{box-sizing:border-box}
@@ -146,6 +148,7 @@ footer{border-top:1px solid var(--line);background:var(--panel);padding:7px 12px
   <input id="search" type="search" placeholder="종목명 · 코드 검색" autocomplete="off">
   <button class="iconbtn" id="sizeBtn" title="셀 크기 기준">시총가중</button>
   <button class="iconbtn" id="themeBtn" title="테마 전환">◐</button>
+  <span class="today-visits" aria-label="오늘 방문자 수" hidden></span>
 </header>
 
 <div class="notice" id="notice">
@@ -440,7 +443,7 @@ sync();
 window.SJ_TOUR={key:'finviz-korea',btn:'#notice',btnStyle:'min-height:26px;font-size:12px;padding:0 10px;margin-left:auto',
 pages:{main:{label:'한국 히트맵',steps:[
 {sel:'#mkt',k:'시장',h:'시장 고르기',p:'KOSPI·KOSDAQ·ETF 지도를 바꿔 봅니다.'},
-{sel:'#per',k:'기간',h:'등락 기간',p:'1일·1주·1개월 등 어느 기간의 등락률로 색칠할지 고릅니다. 빨강은 상승, 파랑은 하락입니다 (아래 색 막대 참고).'},
+{sel:'#per',k:'기간',h:'등락 기간',p:'1일·1주·1개월 등 어느 기간의 등락률로 색칠할지 고릅니다. 초록은 상승, 빨강은 하락입니다 (아래 색 막대 참고).'},
 {sel:'#search',k:'검색',h:'종목 찾기',p:'종목명이나 종목코드를 입력하면 해당 종목만 밝게 표시됩니다.'},
 {sel:'#sizeBtn',k:'크기',h:'칸 크기 기준',p:'칸 크기를 시가총액 기준으로 할지, 차이를 줄여 작은 종목도 보이게(√가중) 할지 바꿉니다.'},
 {sel:'#map .grp h4',k:'섹터',h:'섹터 확대',p:'섹터 제목을 누르면 그 섹터만 크게 봅니다. 위쪽 [← 전체 지도]로 돌아갑니다.'},
@@ -450,5 +453,6 @@ pages:{main:{label:'한국 히트맵',steps:[
 </script>
 <script src="/tour/tour.js?v=1" defer></script>
 <!-- /sj-tour -->
+<!-- today visits --><script src="/visits.js?v=1" defer></script>
 </body>
 </html>
