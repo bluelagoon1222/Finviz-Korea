@@ -571,5 +571,20 @@ if(LIVE){
 }
 </script>
 
+<!-- sj-tour: 사용법 안내 (공용 /tour/tour.js) -->
+<script>
+window.SJ_TOUR={key:'finviz-korea',btn:'#notice',btnStyle:'min-height:26px;font-size:12px;padding:0 10px;margin-left:auto',
+pages:{main:{label:'한국 히트맵',steps:[
+{sel:'#mkt',k:'시장',h:'시장 고르기',p:'KOSPI·KOSDAQ·ETF 지도를 바꿔 봅니다.'},
+{sel:'#per',k:'기간',h:'등락 기간',p:'1일·1주·1개월 등 어느 기간의 등락률로 색칠할지 고릅니다. 빨강은 상승, 파랑은 하락입니다 (아래 색 막대 참고).'},
+{sel:'#search',k:'검색',h:'종목 찾기',p:'종목명이나 종목코드를 입력하면 해당 종목만 밝게 표시됩니다.'},
+{sel:'#sizeBtn',k:'크기',h:'칸 크기 기준',p:'칸 크기를 시가총액 기준으로 할지, 차이를 줄여 작은 종목도 보이게(√가중) 할지 바꿉니다.'},
+{sel:'#map .grp h4',k:'섹터',h:'섹터 확대',p:'섹터 제목을 누르면 그 섹터만 크게 봅니다. 위쪽 [← 전체 지도]로 돌아갑니다.'},
+{sel:'#map .cell',k:'종목',h:'종목 칸',p:'칸을 누르면(PC는 마우스를 올리면) 종목 상세가 뜨고, [네이버 금융 열기]로 이동할 수 있습니다.'},
+{sel:'#moversBtn',k:'TOP',h:'상승·하락 TOP',p:'지금 보고 있는 시장·기간의 상승·하락 상위 종목 목록을 펼칩니다.'}
+]}}};
+</script>
+<script src="/tour/tour.js?v=1" defer></script>
+<!-- /sj-tour -->
 </body>
 </html>
